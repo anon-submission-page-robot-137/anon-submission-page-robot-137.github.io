@@ -105,6 +105,8 @@
   .tabs .lab { flex: none; width: 4.6em; font-variant: small-caps; letter-spacing: .04em; color: var(--muted); }
   .tabs button { font: inherit; color: var(--link); background: var(--bg); border: 1px solid var(--rule); border-radius: 3px; padding: 2px 11px; margin: 0 6px 0 0; cursor: pointer; transition: background .12s, border-color .12s; }
   .tabs .grp { color: var(--text); margin: 0 8px 0 0; }
+  .tabs button img { display: block; height: 30px; max-width: 72px; object-fit: contain; }
+  .tabs button.ico { padding: 3px 8px; }
   .tabs .set { display: inline-flex; flex-wrap: nowrap; align-items: center; white-space: nowrap; margin-right: 18px; }
   .tabs button:hover { border-color: var(--link); background: var(--tint); }
   .tabs button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
@@ -340,6 +342,7 @@
 <script>
 (function () {
   var all = [];
+  var ICON = { Hootbot: 'fig/icon_hootbot.png', Train: 'fig/icon_train.png', Spoon: 'fig/icon_spoon.png' }; // object tabs show the object
   var HOLD = 1500; // ms on the first frame before a clip starts, and again before each replay
   document.querySelectorAll('.viewer').forEach(function (root) {
     var data = JSON.parse(root.querySelector('script').textContent), G = data.groups;
@@ -368,6 +371,7 @@
           txt = parts.slice(1).join(', ');
         } else if (box === mtabs && grp !== null) { grp = null; dest = box; }
         var b = el('button', null, txt); b.type = 'button'; b.setAttribute('role', 'tab'); b.title = n;
+        var ico = box === gtabs && ICON[n]; if (ico) { b.className = 'ico'; b.innerHTML = '<img src="' + ico + '" alt="' + n + '">'; b.setAttribute('aria-label', n); }
         b.setAttribute('aria-selected', k === sel ? 'true' : 'false'); b.onclick = function () { on(k); }; dest.append(b); });
     }
     function list() { return G[gi].methods[mi].items; }
