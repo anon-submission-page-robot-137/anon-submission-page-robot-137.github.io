@@ -183,7 +183,7 @@
   <li><b>Learn only what is hard to model.</b> Contact outcomes come from play. Reachability, collisions and free-space motion come from the robot model and scene geometry.</li>
   <li><b>Express interactions relative to the object.</b> A push recorded at one spot becomes a candidate push anywhere on the table.</li>
   <li><b>Search, then replan.</b> Replanning after every transition absorbs execution error. Search finds detours that a greedy controller would miss.</li>
-  <li><b>Coverage decides what is solvable.</b> Without search bounds, the planner finds a plan whenever its transitions can compose one.</li>
+  <li><b>Coverage decides what is solvable.</b> Without search bounds, the planner is <i>data-complete</i>, finding a solution whenever its transitions can compose one.</li>
 </ol>
 
 <h2>Method</h2>
