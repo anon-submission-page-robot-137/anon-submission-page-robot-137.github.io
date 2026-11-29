@@ -105,13 +105,13 @@
   .tabs .lab { flex: none; width: 4.6em; font-variant: small-caps; letter-spacing: .04em; color: var(--muted); }
   .tabs button { font: inherit; color: var(--link); background: var(--bg); border: 1px solid var(--rule); border-radius: 3px; padding: 2px 11px; margin: 0 6px 0 0; cursor: pointer; transition: background .12s, border-color .12s; }
   .tabs .grp { color: var(--text); margin: 0 8px 0 0; }
-  .tabs button img { display: block; height: 30px; max-width: 72px; object-fit: contain; }
-  .tabs button.ico { padding: 3px 8px; }
+  .tabs button.ico { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: 84px; height: 40px; padding: 4px 6px; }
+  .tabs button.ico img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
   .tabs .set { display: inline-flex; flex-wrap: nowrap; align-items: center; white-space: nowrap; margin-right: 18px; }
   .tabs button:hover { border-color: var(--link); background: var(--tint); }
   .tabs button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
   .tabs button[aria-selected="true"] { color: var(--bg); background: var(--link); border-color: var(--link); font-weight: 600; cursor: default; }
-  @media (max-width: 640px) { .tabs { font-size: .9rem; } .tabs .lab { width: 100%; } .tabs button { padding: 2px 9px; } .tabs .set { flex-wrap: wrap; white-space: normal; row-gap: 6px; } }
+  @media (max-width: 640px) { .tabs { font-size: .9rem; } .tabs .lab { width: 100%; } .tabs button { padding: 2px 9px; } .tabs button.ico { padding: 4px 6px; } .tabs .set { flex-wrap: wrap; white-space: normal; row-gap: 6px; } }
   .vtitle { font-size: 1.15rem; font-weight: 600; color: var(--text); margin: 2px 0 8px; }
   .vcalls { position: absolute; left: 10px; bottom: 10px; max-width: calc(100% - 20px); background: rgba(0,0,0,.66); color: #ddd; border-radius: 3px; padding: 5px 9px; font: 12.5px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; pointer-events: none; }
   .vcalls:empty { display: none; }
